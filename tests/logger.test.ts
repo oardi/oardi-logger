@@ -126,6 +126,20 @@ describe('Logger', () => {
 		expect(debugSpy).not.toHaveBeenCalled();
 	});
 
+	it('reports whether the logger and the requested level are enabled', () => {
+		expect(Logger.isEnabled(LoggerType.debug)).toBe(true);
+
+		Logger.setLevels([LoggerType.info]);
+		expect(Logger.isEnabled(LoggerType.info)).toBe(true);
+		expect(Logger.isEnabled(LoggerType.debug)).toBe(false);
+
+		Logger.setEnabled(false);
+		expect(Logger.isEnabled(LoggerType.info)).toBe(false);
+
+		Logger.setEnabled(true);
+		expect(Logger.isEnabled(LoggerType.info)).toBe(true);
+	});
+
 	it('preserves once-listeners until an enabled level is logged', () => {
 		const debugSpy = vi.spyOn(console, 'debug').mockImplementation(() => {});
 		const infoSpy = vi.spyOn(console, 'info').mockImplementation(() => {});

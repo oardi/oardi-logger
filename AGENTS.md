@@ -27,6 +27,16 @@
 - Document API behavior, GitHub tag/commit installs, development, and releases in
   `readme.md`. Do not claim remote installation or CI passed without running them.
 
+## TODO archive
+
+- Whenever a task completes an entry in `todo.md`, move the completed entry to
+  `done.md` in the same change instead of deleting it or leaving it in the active
+  backlog.
+- Preserve the entry's relevant details and add its completion status and Jira
+  ticket link when available. Create `done.md` if it does not exist.
+- For partially completed entries, archive only the completed work and keep all
+  remaining requirements in `todo.md`.
+
 ## Versions and Git
 
 - Keep `package.json`, both root version fields in `package-lock.json`, and the

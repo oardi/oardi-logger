@@ -56,11 +56,15 @@ All methods are static on `Logger`.
 | `clearListeners(): void`                                    | Remove all listeners.                                                         |
 | `setEnabled(enabled: boolean): void`                        | Enable or suppress listeners and console output. Enabled by default.          |
 | `setLevels(levels: readonly LoggerType[]): void`            | Replace the enabled levels for both listeners and console output.             |
+| `isEnabled(level: LoggerType): boolean`                     | Return whether the logger is enabled and the level is selected.               |
 
 All levels are enabled by default. `setLevels([])` suppresses every level;
 `setLevels(Object.values(LoggerType))` restores all levels. The selection is
 copied and stays unchanged when toggling `setEnabled`. Filtered messages do not
 invoke listeners or consume once-listeners.
+
+Use `isEnabled` before computing expensive log arguments. It checks the current
+settings without calling listeners or writing to the console.
 
 `LoggerType` contains `log`, `info`, `warn`, `debug`, and `error`.
 The package also exports these types:

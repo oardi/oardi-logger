@@ -30,9 +30,10 @@ Logger.setEnabled(false);
 const setLevelsResult: void = Logger.setLevels(levels);
 Logger.setLevels([LoggerType.warn, LoggerType.error] as const);
 Logger.setLevels([]);
+const isInfoEnabled: boolean = Logger.isEnabled(LoggerType.info);
 Logger.clearListeners();
 unsubscribe();
-void setLevelsResult;
+void [setLevelsResult, isInfoEnabled];
 
 // @ts-expect-error Log levels must be members of LoggerType.
 const invalidLevel: LoggerType = 'trace';
@@ -46,6 +47,8 @@ Logger.setLevels(['info']);
 Logger.setLevels(LoggerType.info);
 // @ts-expect-error The level selection must be provided explicitly.
 Logger.setLevels();
+// @ts-expect-error The queried level must be a LoggerType member.
+Logger.isEnabled('info');
 // @ts-expect-error Payload timestamps must be strings.
 const invalidPayload: LoggerPayload = { type: LoggerType.log, args: [], timestamp: 42 };
 // @ts-expect-error LoggerPayload has no runtime value.

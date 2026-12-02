@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 - 2026-12-02
+
+- Add `Logger.isEnabled(level)` to check whether a level is enabled before computing expensive log arguments.
+
 ## 0.4.0 - 2026-11-19
 
 - Add `Logger.setLevels()` to select enabled log levels for listeners and console

@@ -38,8 +38,12 @@ export class Logger {
 		Logger.levels = new Set(levels);
 	}
 
+	public static isEnabled(level: LoggerType): boolean {
+		return Logger.enabled && Logger.levels.has(level);
+	}
+
 	private static doLog(level: LoggerType, args: unknown[]): void {
-		if (!Logger.enabled || !Logger.levels.has(level)) return;
+		if (!Logger.isEnabled(level)) return;
 
 		const payload: LoggerPayload = {
 			type: level,
